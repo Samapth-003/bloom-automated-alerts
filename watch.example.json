@@ -1,0 +1,18 @@
+{
+  "everySeconds": 60,
+  "feeds": {
+    "quotes": "prices.csv",
+    "news": "",
+    "events": ""
+  },
+  "quiet": { "from": "22:00", "to": "07:00" },
+  "calendar": { "holidays": [], "openDays": [] },
+  "rules": [
+    {
+      "id": "falls",
+      "name": "Any company down 5%",
+      "type": "price",
+      "conditions": [{ "is": "fall_pct", "value": 5 }]
+    }
+  ]
+}

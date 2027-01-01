@@ -1,0 +1,26 @@
+{
+  "name": "bloom-automated-alerts",
+  "version": "2.0.0",
+  "description": "Price, volume, price-band, news, event and circuit-breaker alerts for Indian markets",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "bloom-alerts": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "start": "node server.js",
+    "example": "node cli.js src/sample.json"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Samapth-003/bloom-automated-alerts.git"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./feeds": "./src/feeds.js"
+  }
+}
