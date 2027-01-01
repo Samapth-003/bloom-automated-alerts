@@ -30,6 +30,7 @@ let data = { quotes: [], news: [], events: [], instruments: [] };
 let loaded = {}; // from files, kept for this visit
 let last = null;
 let held = [];
+let missing = []; // feeds the dashboard has not connected
 let key = "";
 const book = () => (mode === "sample" ? sampleBook : own);
 function keep() {
@@ -119,6 +120,7 @@ function drawHealth() {
     if (last.stale.length) parts.push(notice(`Old prices: ${last.stale.slice(0, 5).map((s) => `${nameOf(s.instrument)} (${formatNumber(s.minutes)} min)`).join(", ")}${last.stale.length > 5 ? ` and ${last.stale.length - 5} more` : ""}.`, "warn"));
     for (const u of last.unavailable.slice(0, 5)) parts.push(notice(`"${ruleName(u.rule)}" cannot be checked${u.instrument ? ` for ${nameOf(u.instrument)}` : ""}. ${u.reason}.`, "warn"));
   }
+  if (missing.length) parts.unshift(notice(`Not connected in the dashboard: ${missing.join(", ")}. Rules that need them cannot be checked.`, "warn"));
   clear(healthBox, parts);
   healthBox.hidden = !parts.length;
 }
@@ -416,9 +418,10 @@ setMode(framed ? "sample" : mode);
 connectFrame(({ input, context }) => {
   const next = context.mode === "live" ? "own" : "sample";
   if (next !== mode) setMode(next);
-  data = { instruments: mode === "sample" ? sampleSet.instruments : [], quotes: input.quotes ?? [], news: input.news ?? [], events: input.events ?? [] };
+  data = { instruments: input.instruments ?? [], quotes: input.quotes ?? [], news: input.news ?? [], events: input.events ?? [] };
   ownButton.hidden = sampleButton.hidden = true;
   sampleNote.hidden = true;
+  missing = (context.missing ?? []).map((k) => FEEDS[k]?.toLowerCase()).filter(Boolean);
   check();
 });
 if (!framed) check();

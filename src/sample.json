@@ -40,10 +40,9 @@
       "sector": "Telecom"
     },
     {
-      "key": "SAMPLE:INDEX",
-      "name": "Sample index",
-      "kind": "index",
-      "sector": null
+      "key": "SAMPLE:MARKET",
+      "name": "Sample Market Index",
+      "kind": "index"
     }
   ],
   "rules": [
@@ -118,7 +117,7 @@
       "name": "Index circuit breaker",
       "type": "breaker",
       "instruments": [
-        "SAMPLE:INDEX"
+        "SAMPLE:MARKET"
       ]
     }
   ],
@@ -635,7 +634,7 @@
     },
     {
       "uid": "sample-idx-0",
-      "instrument": "SAMPLE:INDEX",
+      "instrument": "SAMPLE:MARKET",
       "quality": "sample",
       "at": "2026-12-30T10:00:00+05:30",
       "source": {
@@ -647,7 +646,7 @@
     },
     {
       "uid": "sample-idx-1",
-      "instrument": "SAMPLE:INDEX",
+      "instrument": "SAMPLE:MARKET",
       "quality": "sample",
       "at": "2026-12-30T11:00:00+05:30",
       "source": {
@@ -659,7 +658,7 @@
     },
     {
       "uid": "sample-idx-2",
-      "instrument": "SAMPLE:INDEX",
+      "instrument": "SAMPLE:MARKET",
       "quality": "sample",
       "at": "2026-12-30T12:00:00+05:30",
       "source": {
