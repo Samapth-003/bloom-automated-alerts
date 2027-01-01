@@ -1,5 +1,5 @@
 // Keeps the page working without a connection. The network always wins when it answers.
-const CACHE = "bloom-automated-alerts-3";
+const CACHE = "bloom-automated-alerts-4";
 const FILES = [
   "./",
   "./app.webmanifest",

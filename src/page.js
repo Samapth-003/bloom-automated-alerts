@@ -34,7 +34,7 @@ let missing = []; // feeds the dashboard has not connected
 let key = "";
 const book = () => (mode === "sample" ? sampleBook : own);
 function keep() {
-  if (mode !== "own") return;
+  if (mode !== "own") { if (framed) storage.set("alerts.sample", sampleBook); return; }
   own.seen = own.seen.slice(-20000);
   own.inbox = own.inbox.slice(0, 300);
   if (!storage.set("alerts.own", own) && !framed) say("This browser is not letting Bloom save. Rules last until you close the page.", "warn");
@@ -413,7 +413,7 @@ main.append(...[
 if (canNotify()) navigator.serviceWorker.register("sw.js").catch(() => {});
 drawNotify();
 sampleSet = await (await fetch(new URL("./sample.json", import.meta.url))).json();
-sampleBook = { ...blank(), rules: structuredClone(sampleSet.rules) };
+sampleBook = { ...blank(), rules: structuredClone(sampleSet.rules), ...(framed ? storage.get("alerts.sample", {}) : {}) };
 setMode(framed ? "sample" : mode);
 connectFrame(({ input, context }) => {
   const next = context.mode === "live" ? "own" : "sample";
